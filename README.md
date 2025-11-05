@@ -2,7 +2,7 @@
 ¡Bienvenidos al repositorio oficial del proyecto! Este es nuestro espacio de trabajo centralizado para la asignatura de Desarrollo Orientado a Objetos.
 
 👩‍💻 Integrantes del Equipo
-Sebastián Díaz (Líder de Proyecto / Controlador)
+Sebastián 
 
 Bairon
 
