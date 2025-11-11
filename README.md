@@ -4,7 +4,7 @@
 
 ## 👩‍💻 Integrantes del Equipo
 
-* **Sebastián Díaz** (Líder / Controlador)
+* **Sebastián Díaz** 
 * **Bairon**
 * **Sofía**
 * **Dary**
