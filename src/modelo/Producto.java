@@ -60,6 +60,11 @@ public class Producto {
     public void setId_categoria(int id_categoria) {
         this.id_categoria = id_categoria;
     }
+
+    @Override
+    public String toString() {
+        return "Producto{" + "id_producto=" + id_producto + ", nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + ", id_categoria=" + id_categoria + '}';
+    }
     
     
     
