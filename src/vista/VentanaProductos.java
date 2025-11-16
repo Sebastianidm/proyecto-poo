@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
+
 import controlador.ProductoController;
 
 /**
@@ -10,24 +11,38 @@ import controlador.ProductoController;
  * @author seba
  */
 public class VentanaProductos extends javax.swing.JFrame {
+
     private ProductoController controlador;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
 
     /**
      * Creates new form VentanaProductos
      */
     public VentanaProductos() {
         // Este método crea todos los componentes visuales (jTable1, etc.)
-        initComponents(); 
-        
+        initComponents();
+
         // --- 3. INICIALIZAR Y USAR EL CONTROLADOR ---
         this.controlador = new ProductoController(); // Creamos el controlador
         this.controlador.cargarProductos(jTable1); // ¡Le pedimos que llene la tabla!
-
+        this.controlador.cargarCategorias(jcmbCategoria);
         // --- 4. CONFIGURAR LA VENTANA ---
         this.setTitle("Gestión de Inventario - Minimarket"); // Le ponemos título
         this.setSize(800, 600);    // Le damos un tamaño fijo
         this.setLocationRelativeTo(null); // La centramos en pantalla
+
+        jbtnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jbtnLimpiarActionPerformed(evt);
+            }
+        });
+
+
+
+        jbtnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jbtnGuardarActionPerformed(evt);
+            }
+        });
     }
 
     /**
@@ -230,6 +245,7 @@ public class VentanaProductos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+
     private void jtxtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtxtIdActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jtxtIdActionPerformed
@@ -239,8 +255,62 @@ public class VentanaProductos extends javax.swing.JFrame {
     }//GEN-LAST:event_jcmbCategoriaActionPerformed
 
     private void jbtnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnEliminarActionPerformed
-        // TODO add your handling code here:
+        int filaSeleccionada = jTable1.getSelectedRow();
+        if (filaSeleccionada == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Debe seleccionar un producto.");
+            return;
+        }
+        int idProducto = (int) jTable1.getValueAt(filaSeleccionada, 0);
+        int respuesta = javax.swing.JOptionPane.showConfirmDialog(this, "¿Seguro que desea eliminar el ID " + idProducto + "?", "Confirmar", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
+            boolean exito = controlador.eliminarProducto(idProducto);
+            if (exito) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Producto eliminado.");
+                controlador.cargarProductos(jTable1);
+                jbtnLimpiarActionPerformed(null);
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Error al eliminar.");
+            }
+        }
     }//GEN-LAST:event_jbtnEliminarActionPerformed
+    private void jbtnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {
+        jtxtId.setText("");
+        jtxtNombre.setText("");
+        jtxtPrecio.setText("");
+        jtxtStock.setText("");
+        jcmbCategoria.setSelectedIndex(0);
+    }
+
+    private void jbtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            String nombre = jtxtNombre.getText();
+            double precio = Double.parseDouble(jtxtPrecio.getText());
+            int stock = Integer.parseInt(jtxtStock.getText());
+            modelo.Categoria cat = (modelo.Categoria) jcmbCategoria.getSelectedItem();
+
+            if (jtxtId.getText().isEmpty()) { // Modo CREAR
+                modelo.Producto p = new modelo.Producto();
+                p.setNombre(nombre);
+                p.setPrecio(precio);
+                p.setStock(stock);
+                p.setId_categoria(cat.getId_categoria());
+
+                boolean exito = controlador.crearProducto(p);
+                if (exito) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Producto creado.");
+                    controlador.cargarProductos(jTable1);
+                    jbtnLimpiarActionPerformed(null);
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Error al crear.");
+                }
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Lógica de actualizar pendiente...");
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Precio y Stock deben ser números.");
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;

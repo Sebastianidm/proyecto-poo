@@ -1,17 +1,23 @@
 package controlador;
 
+// Importa las clases necesarias
 import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import modelo.Categoria; // <-- Importante
+import modelo.CategoriaDAO; // <-- Importante
 import modelo.Producto;
 import modelo.ProductoDAO;
 
 public class ProductoController {
     
-    private ProductoDAO productoDAO; // El "plomero" que va a la BD
+    private ProductoDAO productoDAO; // El "plomero" de productos
+    private CategoriaDAO categoriaDAO; // ¡Añadimos el "plomero" de categorías!
 
     public ProductoController() {
         this.productoDAO = new ProductoDAO();
+        this.categoriaDAO = new CategoriaDAO(); // ¡Lo inicializamos!
     }
     
     /**
@@ -19,8 +25,6 @@ public class ProductoController {
      */
     public void cargarProductos(JTable tabla) {
         
-        // 1. Definir el modelo de la tabla
-        // (Esto reemplazará los "Title 1, Title 2..." por nuestros nombres)
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID");
         model.addColumn("Nombre");
@@ -28,10 +32,8 @@ public class ProductoController {
         model.addColumn("Stock");
         model.addColumn("ID Cat");
         
-        // 2. Pedir los datos al DAO (aquí se hace la magia)
         ArrayList<Producto> productos = productoDAO.obtenerProductos();
         
-        // 3. Llenar el modelo con los datos de la lista
         for (Producto p : productos) {
             Object[] fila = new Object[5];
             fila[0] = p.getId_producto();
@@ -42,7 +44,35 @@ public class ProductoController {
             model.addRow(fila);
         }
         
-        // 4. Establecer nuestro modelo nuevo en la tabla que recibimos
         tabla.setModel(model);
+    }
+    
+
+
+    /**
+     * Pide al CategoriaDAO las categorías y las carga en un JComboBox.
+     */
+    public void cargarCategorias(JComboBox combo) {
+        ArrayList<Categoria> categorias = categoriaDAO.obtenerCategorias();
+        combo.removeAllItems(); // Limpiamos el combo
+        for (Categoria c : categorias) {
+            combo.addItem(c); // Añadimos el objeto Categoria (usará toString())
+        }
+    }
+
+    /**
+     * Método "puente" para crear un producto.
+     */
+    public boolean crearProducto(Producto p) {
+        // Llama al método del DAO que ya existe
+        return productoDAO.agregarProducto(p);
+    }
+
+    /**
+     * Método "puente" para eliminar un producto.
+     */
+    public boolean eliminarProducto(int id) {
+        // Llama al método del DAO que ya existe
+        return productoDAO.eliminarProducto(id);
     }
 }
