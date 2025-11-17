@@ -12,11 +12,13 @@ public class Main {
         // --- 1. Instalar el Look and Feel (FlatLaf) ---
         // Esto DEBE ser lo primero que se ejecute.
         try {
-            // Configura FlatLaf
-            UIManager.setLookAndFeel(new FlatLightLaf());
-        } catch (Exception ex) {
-            System.err.println("Error al inicializar FlatLaf: " + ex.getMessage());
-        }
+    // Esto activa el tema oscuro moderno (estilo IntelliJ/VS Code)
+    com.formdev.flatlaf.FlatDarkLaf.setup(); 
+    // O si prefieres uno más "Universo" con tonos azulados:
+    // com.formdev.flatlaf.themes.FlatMacDarkLaf.setup();
+} catch(Exception ex) {
+    System.err.println("Error al iniciar tema");
+}
         // -------------------------------------------------
 
         // --- 2. Lanzar la ventana principal ---
