@@ -75,4 +75,8 @@ public class ProductoController {
         // Llama al método del DAO que ya existe
         return productoDAO.eliminarProducto(id);
     }
+    
+    public boolean actualizarProducto(modelo.Producto p) {
+        return productoDAO.actualizarProducto(p);
+    }
 }

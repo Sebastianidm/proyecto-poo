@@ -44,6 +44,16 @@ public class VentanaProductos extends javax.swing.JFrame {
                 jbtnGuardarActionPerformed(evt);
             }
         });
+        
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        
+        this.setTitle("Gestión de Inventario - Minimarket");
+        this.setSize(800, 600);
+        this.setLocationRelativeTo(null);
     }
 
     /**
@@ -250,35 +260,86 @@ public class VentanaProductos extends javax.swing.JFrame {
         jcmbCategoria.setSelectedIndex(0);
     }
 
-    private void jbtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {
+   private void jbtnGuardarActionPerformed(java.awt.event.ActionEvent evt) {                                          
         try {
+            // 1. Recoger datos del formulario
             String nombre = jtxtNombre.getText();
             double precio = Double.parseDouble(jtxtPrecio.getText());
             int stock = Integer.parseInt(jtxtStock.getText());
             modelo.Categoria cat = (modelo.Categoria) jcmbCategoria.getSelectedItem();
 
-            if (jtxtId.getText().isEmpty()) { // Modo CREAR
-                modelo.Producto p = new modelo.Producto();
-                p.setNombre(nombre);
-                p.setPrecio(precio);
-                p.setStock(stock);
-                p.setId_categoria(cat.getId_categoria());
+            // 2. Crear objeto Producto base
+            modelo.Producto p = new modelo.Producto();
+            p.setNombre(nombre);
+            p.setPrecio(precio);
+            p.setStock(stock);
+            p.setId_categoria(cat.getId_categoria());
 
-                boolean exito = controlador.crearProducto(p);
-                if (exito) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Producto creado.");
-                    controlador.cargarProductos(jTable1);
-                    jbtnLimpiarActionPerformed(null);
-                } else {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Error al crear.");
-                }
+            boolean exito = false;
+            String mensaje = "";
+
+            // 3. DECIDIR: ¿Crear o Actualizar?
+            if (jtxtId.getText().isEmpty()) { 
+                // --- MODO CREAR ---
+                exito = controlador.crearProducto(p);
+                mensaje = "Producto creado con éxito.";
             } else {
-                javax.swing.JOptionPane.showMessageDialog(this, "Lógica de actualizar pendiente...");
+                // --- MODO ACTUALIZAR ---
+                int id = Integer.parseInt(jtxtId.getText());
+                p.setId_producto(id); // Importante: Ponerle el ID al objeto
+                exito = controlador.actualizarProducto(p);
+                mensaje = "Producto actualizado con éxito.";
             }
+
+            // 4. Resultado
+            if (exito) {
+                javax.swing.JOptionPane.showMessageDialog(this, mensaje);
+                controlador.cargarProductos(jTable1); // Refrescar tabla
+                jbtnLimpiarActionPerformed(null); // Limpiar formulario
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Error en la operación.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+
         } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Error: Precio y Stock deben ser números.");
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Precio y Stock deben ser números válidos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error inesperado: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }
+    
+    
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {                                     
+        // 1. Obtener la fila donde se hizo clic
+        int fila = jTable1.getSelectedRow();
+        if (fila == -1) return; // Si no hay fila, no hacemos nada
+
+        // 2. Obtener los datos de la tabla (Modelo: 0=ID, 1=Nombre, 2=Precio, 3=Stock, 4=ID Cat)
+        // Convertimos todo a String para ponerlo en los textfields
+        String id = jTable1.getValueAt(fila, 0).toString();
+        String nombre = jTable1.getValueAt(fila, 1).toString();
+        String precio = jTable1.getValueAt(fila, 2).toString();
+        String stock = jTable1.getValueAt(fila, 3).toString();
+        int idCategoria = (int) jTable1.getValueAt(fila, 4);
+
+        // 3. Rellenar los campos de texto
+        jtxtId.setText(id);
+        jtxtNombre.setText(nombre);
+        jtxtPrecio.setText(precio);
+        jtxtStock.setText(stock);
+        
+        // 4. Seleccionar la categoría correcta en el ComboBox
+        // Recorremos los ítems del combo hasta encontrar el que coincida con el ID
+        for (int i = 0; i < jcmbCategoria.getItemCount(); i++) {
+            modelo.Categoria cat = (modelo.Categoria) ((javax.swing.JComboBox)jcmbCategoria).getItemAt(i);
+            if (cat.getId_categoria() == idCategoria) {
+                jcmbCategoria.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+    
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel1;
