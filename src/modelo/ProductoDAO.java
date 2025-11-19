@@ -354,52 +354,50 @@ public class ProductoDAO {
     
     public boolean eliminarProducto(int id) {
         Connection conn = null;
-        PreparedStatement stmt = null;
-        boolean exito = false;
+    PreparedStatement stmt = null;
+    
+    // Consulta SQL: Asumimos que la tabla se llama 'productos' y la columna ID 'id_producto'
+    String SQL = "DELETE FROM productos WHERE id_producto = ?"; 
 
-        try {
-            // 1. Verificar existencia del producto
-            Producto existente = buscarProductoPorId(id);
-            if (existente == null) {
-                System.err.println("No se puede eliminar: el producto con ID " + id + " no existe.");
-                return false;
-            }
+    try {
+        // Obtenemos la conexión
+        conn = util.ConexionDB.getConnection();
+        stmt = conn.prepareStatement(SQL);
+        stmt.setInt(1, id);
 
-            // 2. Validar stock
-            if (existente.getStock() > 0) {
-                System.err.println("No se puede eliminar el producto con stock disponible (" + existente.getStock() + ").");
-                return false;
-            }
-
-            // 3. Eliminar producto
-            conn = ConexionDB.getConnection();
-            String sql = "DELETE FROM productos WHERE id_producto = ?";
-            stmt = conn.prepareStatement(sql);
-            stmt.setInt(1, id);
-
-            int filas = stmt.executeUpdate();
-            if (filas > 0) {
-                exito = true;
-                System.out.println("Producto eliminado correctamente.");
-            } else {
-                System.err.println("No se eliminó ningún producto. Verifica el ID ingresado.");
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al eliminar producto: " + e.getMessage());
-            e.printStackTrace();
-        } finally {
-            try {
-                if (stmt != null) stmt.close();
-                if (conn != null) conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+        // Ejecutar la sentencia
+        int filas = stmt.executeUpdate();
+        
+        // Retornamos true si se eliminó 1 o más filas
+        if (filas > 0) {
+            System.out.println("Producto eliminado correctamente (ID: " + id + ")");
+            return true;
         }
 
-        return exito;
+    } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+        // Manejo específico para Clave Foránea. Esto significa que el producto está en una venta.
+        System.err.println("Error: No se puede eliminar el producto con ID " + id + 
+                           " porque está asociado a una venta (Violación de Clave Foránea).");
+        return false;
+        
+    } catch (SQLException e) {
+        // Manejo de otros errores SQL (ej. error de sintaxis, conexión perdida)
+        System.err.println("Error general al ejecutar DELETE: " + e.getMessage());
+        e.printStackTrace();
+        return false;
+        
+    } finally {
+        // Es crucial cerrar los recursos
+        try {
+            if (stmt != null) stmt.close();
+            if (conn != null) conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
-
+    
+    return false;
+}
     
     
     

@@ -143,6 +143,11 @@ public class VentanaProductos extends javax.swing.JFrame {
 
         jbtnEliminar.setBackground(new java.awt.Color(220, 80, 80));
         jbtnEliminar.setText("Eliminar");
+        jbtnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jbtnEliminarActionPerformed(evt);
+            }
+        });
 
         jbtnLimpiar.setBackground(new java.awt.Color(0, 200, 220));
         jbtnLimpiar.setText("Limpiar");
@@ -224,15 +229,7 @@ public class VentanaProductos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-  private void jtxtIdActionPerformed(java.awt.event.ActionEvent evt) {                                       
-        // TODO add your handling code here:
-    }                                      
-
-    private void jcmbCategoriaActionPerformed(java.awt.event.ActionEvent evt) {                                              
-        // TODO add your handling code here:
-    }                                             
-
-    private void jbtnEliminarActionPerformed(java.awt.event.ActionEvent evt) {                                             
+    private void jbtnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnEliminarActionPerformed
         int filaSeleccionada = jTable1.getSelectedRow();
         if (filaSeleccionada == -1) {
             javax.swing.JOptionPane.showMessageDialog(this, "Debe seleccionar un producto.");
@@ -251,7 +248,18 @@ public class VentanaProductos extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "Error al eliminar.");
             }
         }
-    }                                            
+                            
+    }//GEN-LAST:event_jbtnEliminarActionPerformed
+
+  private void jtxtIdActionPerformed(java.awt.event.ActionEvent evt) {                                       
+        // TODO add your handling code here:
+    }                                      
+
+    private void jcmbCategoriaActionPerformed(java.awt.event.ActionEvent evt) {                                              
+        // TODO add your handling code here:
+    }                                             
+
+                                              
     private void jbtnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {
         jtxtId.setText("");
         jtxtNombre.setText("");
