@@ -14,38 +14,82 @@
 
 ---
 
-## Stack de Tecnologías
+## Instrucciones para usar el programa:
 
-| Componente | Herramienta/Versión | Propósito |
+Antes de empezar:
+
+##  Aplicaciones que Debes Tener
+
+| Herramienta | Propósito Esencial | Notas de Instalación |
 | :--- | :--- | :--- |
-| **Lenguaje** | Java 8+ | Lógica principal del sistema. |
-| **IDE** | Apache NetBeans | Entorno de Desarrollo Integrado. |
-| **Interfaz Gráfica** | Java Swing (GUI) | Creación de la interfaz de usuario. |
-| **Tema (Look & Feel)** | FlatLaf | Estilo visual moderno para la UI. |
-| **Base de Datos** | MySQL 8.0 | Almacenamiento de datos persistente. |
-| **Entorno de BD** | Docker | Contenedorización de la base de datos (entorno unificado). |
-| **Conexión** | JDBC (MySQL Connector/J) | Driver de conexión Java a MySQL. |
+| **Kit de Desarrollo de Java (JDK)** | Esencial para que NetBeans pueda compilar y ejecutar código Java. | Se recomienda la versión 17 o superior. |
+| **Git** | Necesario para descargar (clonar) el repositorio de GitHub y gestionar el control de versiones. | Disponible en git-scm.com. |
+| **Apache NetBeans IDE** | Es el entorno de desarrollo integrado (IDE) donde abrirás y ejecutarás el proyecto. | Asegúrate de tener la versión 12.0 o superior. |
 
 ---
 
-## Configuración del Entorno (Hacer una sola vez)
+## Empécemos!
 
-Antes de programar, debemos asegurarnos de que todos tengamos el mismo entorno de desarrollo. Sigan estos pasos **en orden** para configurar su ambiente de trabajo.
+### Paso 1: Clonar el Repositorio de GitHub
 
-### 1. Instalar Herramientas Esenciales
+Este paso descarga todo el código fuente del proyecto a tu computadora.
 
-Asegúrense de tener los siguientes programas instalados en sus computadoras:
+1.  **Encuentra la URL del repositorio:**
+    * Ve a la página del repositorio en GitHub, haz clic en el botón **"<> Code"** y copia la **URL HTTPS**. 
+2.  **Abre tu Terminal/PowerShell:**
+    * Abre la línea de comandos de tu sistema.
+3.  **Clona el proyecto:**
+    * Navega hasta la carpeta donde deseas guardar el proyecto y usa el comando de clonación
+      ```bash
+git clone [https://github.com/Sebastianidm/proyecto-poo.git](https://github.com/Sebastianidm/proyecto-poo.git).
 
-* **Git:** (Para control de versiones. Descargar desde [git-scm.com](https://git-scm.com/))
-* **Java JDK:** (Se recomienda la versión **17 o superior**)
-* **Apache NetBeans:** (Versión **12.0 o superior**)
-* **Docker Desktop:** (Para la base de datos. Descargar desde [docker.com](https://www.docker.com/products/docker-desktop/)) - **¡MUY IMPORTANTE!**
+---
 
-### 2. Clonar el Proyecto
+### Paso 2: Abrir el Proyecto en NetBeans
 
-Abran su terminal (como Git Bash o PowerShell) en la carpeta donde guardan sus proyectos y ejecuten el siguiente comando para clonar este repositorio:
+Una vez clonado, abre el proyecto en tu IDE para empezar a trabajar.
 
-```bash
-git clone [https://github.com/Sebastianidm/proyecto-poo.git](https://github.com/Sebastianidm/proyecto-poo.git)
-```
+1.  **Inicia NetBeans:** Abre el IDE de **Apache NetBeans**.
+2.  **Abre la Carpeta:**
+    * Ve a la barra de menú superior: **File** (Archivo) $\rightarrow$ **Open Project** (Abrir Proyecto).
+3.  **Selecciona el Proyecto:**
+    * Navega hasta la carpeta que acabas de descargar con `git clone` (la carpeta principal del proyecto, ej. `proyecto-poo`).
+    * Selecciona esta carpeta y haz clic en el botón **Open Project**.
 
+> 💡 **Tip de Proyecto Java Simple:**
+> Si el proyecto es "Java simple", NetBeans buscará el archivo de configuración del proyecto (`project.xml` dentro de la subcarpeta `nbproject`) o te pedirá crearlo si no existe.
+
+---
+
+### Paso 3: Configurar el Proyecto (Establecer Clase Principal)
+
+Si el proyecto es muy básico o el IDE no lo detecta automáticamente, necesitas indicar dónde está el punto de inicio de la aplicación.
+
+1.  **Identifica el Archivo Principal (`Main`):**
+    * En un proyecto Java, la ejecución comienza en la clase que contiene el método `public static void main(String[] args)`.
+
+2.  **Establecer la Clase Principal en NetBeans:**
+    * Haz clic **derecho** sobre el nombre del proyecto en la ventana **"Projects"** (Proyectos).
+    * Selecciona **Properties** (Propiedades).
+    * Ve a la categoría **Run** (Ejecutar). 
+    * En el campo **"Main Class"** (Clase Principal), escribe o busca el nombre completo de la clase que contiene el método `main` (por ejemplo: `com.nombrepaquete.MiClasePrincipal`).
+    * Haz clic en **OK** para guardar.
+
+> ✅ **Verificación:** Una vez establecida la clase principal, el botón **"Run Project"** (Ejecutar Proyecto) debería activarse y ejecutar la aplicación correctamente.
+
+---
+
+### Paso 4: Construir y Ejecutar el Programa
+
+Una vez que el proyecto está configurado y tienes la clase principal definida (Paso 3), puedes compilar y ejecutar la aplicación.
+
+1.  **Construir (Build):**
+    * Haz clic **derecho** en el nombre del proyecto en la ventana "Projects".
+    * Selecciona **Clean and Build** (Limpiar y Construir).
+    * Esto compila todos los archivos `.java` en archivos de clase (`.class`), asegurando que no haya errores de sintaxis o dependencia.
+
+2.  **Ejecutar (Run):**
+    * Haz clic **derecho** en el proyecto y selecciona **Run** (Ejecutar), **o** presiona el botón de **Play** (▶) en la barra de herramientas (atajo común: **F6**). 
+    * La aplicación se iniciará y deberías ver la interfaz gráfica del Minimarket. Cualquier mensaje de texto o error aparecerá en la ventana **"Output"** (Salida) de NetBeans.
+
+> 🎉 **¡Felicidades!** Con estos cuatro pasos, el proyecto debería estar corriendo y listo para el desarrollo.
