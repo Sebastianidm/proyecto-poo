@@ -65,23 +65,29 @@ Una vez clonado, abre el proyecto en tu IDE para empezar a trabajar.
 
 Si el proyecto es muy básico o el IDE no lo detecta automáticamente, necesitas indicar dónde está el punto de inicio de la aplicación.
 
-1.  **Identifica el Archivo Principal (`Main`):**
-    * En un proyecto Java, la ejecución comienza en la clase que contiene el método `public static void main(String[] args)`.
-
-2.  **Establecer la Clase Principal en NetBeans:**
+1.  **Acceder a Propiedades:**
     * Haz clic **derecho** sobre el nombre del proyecto en la ventana **"Projects"** (Proyectos).
-    * Selecciona **Properties** (Propiedades).
-    * Ve a la categoría **Run** (Ejecutar). 
-    * En el campo **"Main Class"** (Clase Principal), escribe o busca el nombre completo de la clase que contiene el método `main` (por ejemplo: `com.nombrepaquete.MiClasePrincipal`).
-    * Haz clic en **OK** para guardar.
+    * Selecciona **Properties** (Propiedades) en el menú contextual.
 
-> ✅ **Verificación:** Una vez establecida la clase principal, el botón **"Run Project"** (Ejecutar Proyecto) debería activarse y ejecutar la aplicación correctamente.
+2.  **Seleccionar Ejecución:**
+    * En la lista de categorías, selecciona **Run** (Ejecutar). 
+
+3.  **Definir la Clase Principal:**
+    * En el campo **"Main Class"** (Clase Principal), haz clic en el botón **Browse...** (Buscar...).
+    * **Busca y selecciona** la clase que contiene el método `public static void main(String[] args)`.
+
+> 💡 **Tip:** NetBeans gestiona automáticamente el nombre completo del paquete:
+> * Si la clase principal se llama **Controlador** y está en el paquete raíz, simplemente selecciona `Controlador`.
+> * Si está dentro de un paquete (por ejemplo, `com.miempresa.controlador`), el nombre completo de la clase principal será `com.miempresa.controlador.Controlador`. NetBeans te guiará al seleccionarla.
+
+4.  **Guardar Configuración:**
+    * Haz clic en **OK** para guardar la configuración y cerrar la ventana de Propiedades.
 
 ---
 
 ### Paso 4: Construir y Ejecutar el Programa
 
-Una vez que el proyecto está configurado y tienes la clase principal definida (Paso 3), puedes compilar y ejecutar la aplicación.
+Una vez que el proyecto está configurado y tienes la clase principal definida, puedes compilar y ejecutar la aplicación.
 
 1.  **Construir (Build):**
     * Haz clic **derecho** en el nombre del proyecto en la ventana "Projects".
