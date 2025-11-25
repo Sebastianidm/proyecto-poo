@@ -63,25 +63,24 @@ Una vez clonado, abre el proyecto en tu IDE para empezar a trabajar.
 
 ### Paso 3: Configurar el Proyecto (Establecer Clase Principal)
 
-Si el proyecto es muy básico o el IDE no lo detecta automáticamente, necesitas indicar dónde está el punto de inicio de la aplicación.
+Si el proyecto es muy básico o el IDE no lo detecta automáticamente, necesitas indicarle a NetBeans que el punto de inicio de tu programa es la clase principal que contiene el método `main`.
 
-1.  **Acceder a Propiedades:**
+1.  **Acceder a Propiedades del Proyecto:**
     * Haz clic **derecho** sobre el nombre del proyecto en la ventana **"Projects"** (Proyectos).
     * Selecciona **Properties** (Propiedades) en el menú contextual.
 
-2.  **Seleccionar Ejecución:**
-    * En la lista de categorías, selecciona **Run** (Ejecutar). 
+2.  **Seleccionar Categoría Ejecutar:**
+    * En la lista de categorías (a la izquierda), selecciona **Run** (Ejecutar). 
 
-3.  **Definir la Clase Principal:**
-   💡 NetBeans gestiona automáticamente el nombre completo del paquete:
-    * En el campo **"Main Class"** (Clase Principal),
-    *Haz clic en el botón Browse... (Buscar...).
+3.  **Establecer la Clase Principal:**
+    * En el campo **"Main Class"** (Clase Principal), haz clic en el botón **Browse...** (Buscar...).
+    * **Busca y selecciona** la clase llamada **`main`** que se encuentra dentro del paquete **`controlador`**.
+    * El campo se llenará automáticamente con el nombre completo de la clase, que es: `controlador.main`.
 
-Se abrirá una ventana. Busca y selecciona la clase llamada main que aparece dentro del paquete controlador.
+4.  **Guardar Configuración:**
+    * Haz clic en **OK** para cerrar y guardar los cambios.
 
-   `NetBeans llenará automáticamente el campo con el nombre completo: controlador.main.`
-
-Haz clic en OK en la ventana de propiedades para guardar la configuración.
+> ⚠️ **Importante:** Si este campo no está correctamente configurado, NetBeans no sabrá qué archivo ejecutar y el proyecto fallará al iniciarse.
 
 ---
 
@@ -89,13 +88,13 @@ Haz clic en OK en la ventana de propiedades para guardar la configuración.
 
 Una vez que el proyecto está configurado y tienes la clase principal definida, puedes compilar y ejecutar la aplicación.
 
-
 `Este paso es crucial para verificar que el código no tiene errores y está listo para ejecutarse.`
 
 1.  **Construir (Build):**
     * Haz clic **derecho** en el nombre del proyecto en la ventana "Projects".
     * Selecciona **Clean and Build** (Limpiar y Construir).
-    * Esto compila todos los archivos `.java` en archivos de clase (`.class`), asegurando que no haya errores de sintaxis o dependencia.
+    * Espera que Netbeans compile todos los archivos `.java` en archivos de clase (`.class`), asegurando que no haya errores de sintaxis o dependencia.
+      La ventana de Output (Salida) debe mostrar: BUILD SUCCESSFUL
 
 2.  **Ejecutar (Run):**
     * Haz clic **derecho** en el proyecto y selecciona **Run** (Ejecutar), **o** presiona el botón de **Play** (▶) en la barra de herramientas (atajo común: **F6**). 
