@@ -73,21 +73,24 @@ Si el proyecto es muy básico o el IDE no lo detecta automáticamente, necesitas
     * En la lista de categorías, selecciona **Run** (Ejecutar). 
 
 3.  **Definir la Clase Principal:**
-    * En el campo **"Main Class"** (Clase Principal), haz clic en el botón **Browse...** (Buscar...).
-    * **Busca y selecciona** la clase que contiene el método `public static void main(String[] args)`.
+   💡 NetBeans gestiona automáticamente el nombre completo del paquete:
+    * En el campo **"Main Class"** (Clase Principal),
+    *Haz clic en el botón Browse... (Buscar...).
 
-> 💡 **Tip:** NetBeans gestiona automáticamente el nombre completo del paquete:
-> * Si la clase principal se llama **Controlador** y está en el paquete raíz, simplemente selecciona `Controlador`.
-> * Si está dentro de un paquete (por ejemplo, `com.miempresa.controlador`), el nombre completo de la clase principal será `com.miempresa.controlador.Controlador`. NetBeans te guiará al seleccionarla.
+Se abrirá una ventana. Busca y selecciona la clase llamada main que aparece dentro del paquete controlador.
 
-4.  **Guardar Configuración:**
-    * Haz clic en **OK** para guardar la configuración y cerrar la ventana de Propiedades.
+   `NetBeans llenará automáticamente el campo con el nombre completo: controlador.main.`
+
+Haz clic en OK en la ventana de propiedades para guardar la configuración.
 
 ---
 
 ### Paso 4: Construir y Ejecutar el Programa
 
 Una vez que el proyecto está configurado y tienes la clase principal definida, puedes compilar y ejecutar la aplicación.
+
+
+`Este paso es crucial para verificar que el código no tiene errores y está listo para ejecutarse.`
 
 1.  **Construir (Build):**
     * Haz clic **derecho** en el nombre del proyecto en la ventana "Projects".
