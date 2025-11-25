@@ -41,7 +41,7 @@ Este paso descarga todo el código fuente del proyecto a tu computadora.
 3.  **Clona el proyecto:**
     * Navega hasta la carpeta donde deseas guardar el proyecto y usa el comando de clonación
       ```bash
-git clone [https://github.com/Sebastianidm/proyecto-poo.git](https://github.com/Sebastianidm/proyecto-poo.git).
+      git clone [https://github.com/Sebastianidm/proyecto-poo.git](https://github.com/Sebastianidm/proyecto-poo.git).
 
 ---
 
